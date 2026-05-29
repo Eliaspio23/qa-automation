@@ -1,0 +1,4 @@
+POST https://petstore.swagger.io/v2/pet
+Status: 200
+
+{"id":9223372036854775807,"photoUrls":[],"tags":[]}

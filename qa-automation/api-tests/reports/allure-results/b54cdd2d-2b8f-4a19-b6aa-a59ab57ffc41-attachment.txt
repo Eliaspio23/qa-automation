@@ -1,0 +1,4 @@
+PUT https://petstore.swagger.io/v2/pet
+Status: 200
+
+{"id":1910164,"category":{"id":1,"name":"Dogs"},"name":"UpdatedName","photoUrls":["https://example.com/pet.jpg"],"tags":[{"id":1,"name":"tag_test"}],"status":"sold"}

@@ -1,0 +1,64 @@
+name: 🌐 Web Tests – SauceDemo
+
+on:
+  push:
+    paths:
+      - "web-tests/**"
+      - ".github/workflows/web-tests.yml"
+  pull_request:
+    paths:
+      - "web-tests/**"
+  workflow_dispatch:
+
+jobs:
+  web-tests:
+    name: Run Web E2E Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⬇️ Checkout código
+        uses: actions/checkout@v4
+
+      - name: 🐍 Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: web-tests/requirements.txt
+
+      - name: 🌐 Configurar Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: 📦 Instalar dependências
+        working-directory: web-tests
+        run: pip install -r requirements.txt
+
+      - name: 🚀 Executar testes (headless)
+        working-directory: web-tests
+        env:
+          CI: "true"
+        run: pytest --alluredir=reports/allure-results
+
+      - name: 📊 Publicar resultados Allure
+        uses: simple-elf/allure-report-action@master
+        if: always()
+        with:
+          allure_results: web-tests/reports/allure-results
+          allure_report: web-tests/reports/allure-report
+          allure_history: allure-history
+
+      - name: 📤 Upload artefatos de relatório
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-allure-report
+          path: web-tests/reports/allure-report
+          retention-days: 7
+
+      - name: 📸 Upload screenshots de falhas
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-screenshots
+          path: web-tests/reports/screenshots/
+          retention-days: 3

@@ -1,0 +1,4 @@
+GET https://petstore.swagger.io/v2/user/user_1826269
+Status: 200
+
+{"id":1826269,"username":"user_1826269","firstName":"Test","lastName":"User","email":"user_1826269@test.com","password":"Test@1234","phone":"11999999999","userStatus":1}

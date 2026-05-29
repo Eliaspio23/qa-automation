@@ -1,0 +1,4 @@
+POST https://petstore.swagger.io/v2/store/order
+Status: 200
+
+{"id":8763445459440727944,"petId":1916856,"quantity":5,"shipDate":"2025-01-01T00:00:00.000+0000","status":"placed","complete":false}

@@ -1,0 +1,4 @@
+POST https://petstore.swagger.io/v2/pet/1911230
+Status: 415
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><apiResponse><type>unknown</type></apiResponse>

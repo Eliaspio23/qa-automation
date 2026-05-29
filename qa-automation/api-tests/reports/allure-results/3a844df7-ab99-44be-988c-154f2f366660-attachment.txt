@@ -1,0 +1,4 @@
+GET https://petstore.swagger.io/v2/store/inventory
+Status: 200
+
+{"sold":122,"Bad boy":1,"string":223,"d":1,"Busy":1,"pending":80,"available":415,"availabl":1,"peric":3,"1":1,"SOLD":1,"availableavailableavailableavailableavailableavailable":1,"available, sold":1,"invalido":2,"avaliable":1,"invalid":1,"retired":3,"estado-invalido":1}

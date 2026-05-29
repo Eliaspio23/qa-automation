@@ -1,0 +1,4 @@
+GET https://petstore.swagger.io/v2/user/usuario_que_nao_existe_xyz
+Status: 404
+
+{"code":1,"type":"error","message":"User not found"}

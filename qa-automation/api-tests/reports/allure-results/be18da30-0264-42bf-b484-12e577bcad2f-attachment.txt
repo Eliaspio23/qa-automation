@@ -1,0 +1,3 @@
+DELETE https://petstore.swagger.io/v2/pet/999999999999
+Status: 404
+

@@ -1,0 +1,4 @@
+GET https://petstore.swagger.io/v2/pet/1813553
+Status: 200
+
+{"id":1813553,"category":{"id":1,"name":"Dogs"},"name":"Pet_1813553","photoUrls":["https://example.com/pet.jpg"],"tags":[{"id":1,"name":"tag_test"}],"status":"available"}

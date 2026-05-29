@@ -1,0 +1,4 @@
+GET https://petstore.swagger.io/v2/user/user_1923103
+Status: 404
+
+{"code":1,"type":"error","message":"User not found"}
